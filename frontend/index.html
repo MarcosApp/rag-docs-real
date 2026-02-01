@@ -1,0 +1,158 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rag-docs-real — Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">R</div>
+      <div class="brand-text">
+        <div class="title">rag-docs-real</div>
+        <div class="subtitle">Real-Documents RAG Studio</div>
+      </div>
+    </div>
+    <div class="api">
+      <label for="apiBase">API Base</label>
+      <input id="apiBase" type="text" value="http://127.0.0.1:8000" />
+      <button id="pingBtn" class="ghost">Ping</button>
+      <button id="resetBtn" class="ghost danger">Reset Index</button>
+      <span id="pingStatus" class="status"></span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="upload">Upload</button>
+    <button class="tab" data-tab="index">Index</button>
+    <button class="tab" data-tab="ask">Ask</button>
+    <button class="tab" data-tab="mindmap">Mindmap</button>
+  </nav>
+
+  <main class="panels">
+    <section class="panel active" id="panel-upload">
+      <div class="panel-header">
+        <h2>Upload a Document</h2>
+        <p>Send PDF, TXT, CSV, or MD files. You will receive a doc_id.</p>
+      </div>
+      <div class="panel-body">
+        <div class="card">
+          <label class="file">
+            <input id="fileInput" type="file" />
+            <span>Select file…</span>
+          </label>
+          <button id="uploadBtn" class="primary">Upload</button>
+        </div>
+        <div class="card output">
+          <div class="label">Upload Result</div>
+          <pre id="uploadResult">-</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-index">
+      <div class="panel-header">
+        <h2>Index by doc_id</h2>
+        <p>Chunking: 900 chars with 150 overlap. FAISS persists locally.</p>
+      </div>
+      <div class="panel-body">
+        <div class="card">
+          <label>doc_id</label>
+          <input id="docIdInput" type="text" placeholder="Paste doc_id from upload" />
+          <button id="indexBtn" class="primary">Index</button>
+        </div>
+        <div class="card output">
+          <div class="label">Index Result</div>
+          <pre id="indexResult">-</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-ask">
+      <div class="panel-header">
+        <h2>Ask a Question</h2>
+        <p>Answers include citations like [doc_id:chunk_id] when confidence is high.</p>
+      </div>
+      <div class="panel-body">
+        <div class="card">
+          <label>Question</label>
+          <textarea id="questionInput" rows="4" placeholder="Ask something about your documents…"></textarea>
+          <div class="grid">
+            <div>
+              <label>top_k</label>
+              <input id="topKInput" type="number" min="1" max="50" value="5" />
+            </div>
+            <div>
+              <label>max_context_chunks</label>
+              <input id="maxContextInput" type="number" min="1" max="10" value="4" />
+            </div>
+          </div>
+          <button id="askBtn" class="primary">Ask</button>
+        </div>
+        <div class="card output">
+          <div class="label">Answer</div>
+          <div id="answerText" class="answer">-</div>
+          <div class="meta">
+            <span>Confidence:</span> <strong id="confidenceText">-</strong>
+          </div>
+          <div class="label">Sources</div>
+          <div id="sources"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-mindmap">
+      <div class="panel-header">
+        <h2>Mindmap (Mermaid)</h2>
+        <p>Generates a Mermaid mindmap from the indexed document using the LLM.</p>
+      </div>
+      <div class="panel-body">
+        <div class="card">
+          <label>doc_id</label>
+          <input id="mindmapDocId" type="text" placeholder="Paste doc_id" />
+          <div class="grid">
+            <div>
+              <label>top_k</label>
+              <input id="mindmapTopK" type="number" min="1" max="100" value="12" />
+            </div>
+            <div>
+              <label>max_context_chunks</label>
+              <input id="mindmapMaxContext" type="number" min="1" max="20" value="8" />
+            </div>
+          </div>
+          <button id="mindmapBtn" class="primary">Generate Mindmap</button>
+        </div>
+        <div class="card output">
+          <div class="label">Mermaid Output</div>
+          <pre id="mindmapOutput">-</pre>
+          <div class="row">
+            <button id="exportPngBtn" class="ghost">Export PNG</button>
+            <button id="exportSvgBtn" class="ghost">Export SVG</button>
+            <span id="exportStatus" class="status"></span>
+          </div>
+          <div class="label">Rendered Diagram</div>
+          <div id="mindmapRender" class="render"></div>
+        
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Local-only. Your files stay on disk.</span>
+  </footer>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: false,
+      flowchart: { useMaxWidth: false, htmlLabels: true }
+    });
+    window.__mermaid = mermaid;
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

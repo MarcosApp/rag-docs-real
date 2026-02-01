@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mermaid Renderer</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    textarea { width: 100%; height: 220px; font-family: monospace; }
+    .row { display: flex; gap: 12px; margin: 12px 0; }
+    button { padding: 8px 12px; }
+    #output { border: 1px solid #ccc; padding: 12px; margin-top: 12px; }
+  </style>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: false });
+
+    window.renderMermaid = async () => {
+      const code = document.getElementById("code").value.trim();
+      const output = document.getElementById("output");
+      output.innerHTML = "";
+      if (!code) return;
+      try {
+        const { svg } = await mermaid.render("graphDiv", code);
+        output.innerHTML = svg;
+      } catch (err) {
+        output.textContent = String(err);
+      }
+    };
+  </script>
+</head>
+<body>
+  <h1>Mermaid Renderer</h1>
+  <p>Paste your Mermaid code below and click Render.</p>
+  <textarea id="code">flowchart LR
+A[Objetivo] --> B[Público-alvo]
+</textarea>
+  <div class="row">
+    <button onclick="renderMermaid()">Render</button>
+  </div>
+  <div id="output"></div>
+</body>
+</html>

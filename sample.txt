@@ -1,0 +1,11 @@
+﻿This is a small sample document for rag-docs-real.
+
+Project: rag-docs-real
+Purpose: demonstrate upload, indexing, and question answering with citations.
+
+Facts:
+- The system stores uploads under data/uploads.
+- The FAISS index lives in data/index.
+- Answers should cite sources as [doc_id:chunk_id].
+
+Note: This content is intentionally short and simple.
