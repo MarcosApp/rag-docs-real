@@ -1,6 +1,7 @@
 ﻿# rag-docs-real
 
 A FastAPI backend + static frontend for indexing real documents (PDF/TXT/CSV/MD) into FAISS and asking questions with citations. Includes a Mermaid diagram generator for a vertical (cascata) flowchart.
+![Screen Recording - Feb 1, 2026](https://github.com/user-attachments/assets/b670f096-5f5a-41b5-afb0-335501125802)
 
 ## Features
 - Upload documents and persist locally
